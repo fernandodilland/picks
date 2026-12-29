@@ -1,0 +1,33 @@
+[package]
+name = "picks"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Random picks without repetition, already in order and without storing them"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/picks"
+documentation = "https://docs.rs/picks"
+readme = "README.md"
+keywords = ["random", "sample", "sampling", "sorted", "rows"]
+categories = ["algorithms", "science", "no-std"]
+exclude = [".github/", "docs/"]
+
+[dependencies]
+rand_core = { version = "0.10", default-features = false }
+
+[dev-dependencies]
+evenbench = "1"
+proptest = "1"
+rand = "0.10"
+
+[[bench]]
+name = "sizes"
+harness = false
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
