@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 Random picks without repetition, already in order and without storing them.
 
@@ -54,6 +55,15 @@ same version of both crates. It works without `std` and without an allocator.
 - The time depends on how many you pick, not on how many there are.
 - Asking for more than there are is an error, not a panic.
 
+## Paper
+
+The proof that every set of positions is exactly as likely, the cost of the method, and what
+the rounding of floating-point numbers does to the methods that skip positions are in a
+preprint by
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552), 2026.
+
+To cite the paper or this crate, use [CITATION.cff](CITATION.cff).
+
 ## Before you use it
 
 - **You have to know how many there are.** If you do not, use a reservoir, such as
@@ -77,6 +87,12 @@ same version of both crates. It works without `std` and without an allocator.
 For a few picks, sorting is faster; what `picks` saves is the memory. Measured on a
 computer with some other load, with `SmallRng` and
 [evenbench](https://github.com/fernandodilland/evenbench): `cargo bench`.
+
+The last row depends on the computer. On another one, for the
+[preprint](https://doi.org/10.5281/zenodo.25803552), it was a tie: 36 ms and 35 ms.
+There, the fastest method was [Hidden
+Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html), which works with
+floating-point numbers: `picks` needed between 1.8 and 2.6 times its cycles.
 
 ## How it is tested
 

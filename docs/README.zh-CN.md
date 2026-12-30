@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 不重复的随机抽取，结果已经有序，而且无需存储。
 
@@ -49,6 +50,12 @@ assert_eq!(picked.len(), 3); // for example, "one", "four" and "five"
 - 所需时间取决于抽取多少个，而不是总共有多少个。
 - 要求的数量超过总数时返回错误，而不是 panic。
 
+## 论文
+
+每一组位置的概率完全相同的证明、该方法的开销，以及浮点数舍入对跳跃式抽样方法的影响，见 [Fernando Dilland](https://orcid.org/0009-0009-4639-2082) 的预印本 ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552)（2026 年，英文）。
+
+引用论文或这个 crate 时，请使用 [CITATION.cff](../CITATION.cff)。
+
 ## 使用之前
 
 - **你必须知道总数。** 如果不知道，请使用蓄水池抽样，例如 `rand` 中 [`IteratorRandom`](https://docs.rs/rand/latest/rand/seq/trait.IteratorRandom.html) 的 `sample`。如果只知道大概，就说多一些：不存在的位置会被跳过，所以得到的元素会变少，但每个元素的可能性仍然相同。
@@ -66,6 +73,8 @@ assert_eq!(picked.len(), 3); // for example, "one", "four" and "five"
 | 1,000,000,000 中取 1,000,000 | 27 ms | 41 ms |
 
 抽取数量少时，排序更快；`picks` 节省的是内存。使用 `SmallRng` 和 [evenbench](https://github.com/fernandodilland/evenbench) 在一台有少量其他负载的计算机上测得：`cargo bench`。
+
+最后一行取决于计算机。在为[预印本](https://doi.org/10.5281/zenodo.25803552)使用的另一台计算机上，两者不相上下：36 ms 和 35 ms。在那里最快的方法是使用浮点数的 [Hidden Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html)，`picks` 所需的时钟周期是它的 1.8 到 2.6 倍。
 
 ## 它是如何测试的
 

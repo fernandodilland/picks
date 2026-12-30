@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 Zufällige Auswahl ohne Wiederholung, schon in Reihenfolge und ohne sie zu speichern.
 
@@ -54,6 +55,15 @@ du dieselbe Version beider Crates verwendest. Es funktioniert ohne `std` und ohn
 - Die Zeit hängt davon ab, wie viele du auswählst, nicht davon, wie viele es gibt.
 - Mehr zu verlangen, als es gibt, ist ein Fehler und keine Panic.
 
+## Artikel
+
+Der Beweis, dass jede Menge von Positionen genau gleich wahrscheinlich ist, die Kosten des
+Verfahrens und die Wirkung der Rundung von Gleitkommazahlen auf Verfahren, die Positionen
+überspringen, stehen in einem Preprint von
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552), 2026 (auf Englisch).
+
+Um den Artikel oder dieses Crate zu zitieren, verwende [CITATION.cff](../CITATION.cff).
+
 ## Bevor du es verwendest
 
 - **Du musst wissen, wie viele es gibt.** Wenn nicht, nimm ein Reservoir, etwa `sample` von
@@ -77,6 +87,12 @@ du dieselbe Version beider Crates verwendest. Es funktioniert ohne `std` und ohn
 
 Bei wenigen ist Sortieren schneller; was `picks` spart, ist der Speicher. Gemessen auf einem
 Computer mit etwas anderer Last, mit `SmallRng` und [evenbench](https://github.com/fernandodilland/evenbench): `cargo bench`.
+
+Die letzte Zeile hängt vom Computer ab. Auf einem anderen, für den
+[Preprint](https://doi.org/10.5281/zenodo.25803552), war es ein Gleichstand: 36 ms und
+35 ms. Dort war das schnellste Verfahren [Hidden
+Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html), das mit Gleitkommazahlen
+arbeitet: `picks` brauchte das 1,8- bis 2,6-Fache seiner Taktzyklen.
 
 ## Wie es getestet wird
 

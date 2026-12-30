@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 重複のない無作為抽出を、はじめから順番どおりに、保存せずに行います。
 
@@ -49,6 +50,12 @@ assert_eq!(picked.len(), 3); // for example, "one", "four" and "five"
 - 所要時間は、全体の数ではなく、選ぶ数によって決まります。
 - 全体の数より多く要求した場合は、パニックではなくエラーになります。
 
+## 論文
+
+どの位置の組も厳密に同じ確率になることの証明、この方法の計算量、そして位置を飛ばしていく方法に浮動小数点数の丸めが与える影響は、[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) のプレプリント ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552)（2026 年、英語）にまとめてあります。
+
+論文またはこのクレートを引用するときは、[CITATION.cff](../CITATION.cff) を使ってください。
+
 ## 使う前に
 
 - **全体の数を知っている必要があります。** わからない場合は、`rand` の [`IteratorRandom`](https://docs.rs/rand/latest/rand/seq/trait.IteratorRandom.html) の `sample` のような、リザーバ方式を使ってください。おおよそしかわからない場合は、多めに指定してください。存在しない位置は飛ばされるため、得られる要素は少なくなりますが、どの要素も同じ確率のままです。
@@ -66,6 +73,8 @@ assert_eq!(picked.len(), 3); // for example, "one", "four" and "five"
 | 1,000,000,000 個から 1,000,000 個 | 27 ms | 41 ms |
 
 少数を選ぶ場合は、並べ替えのほうが高速です。`picks` が節約するのはメモリです。ほかの負荷が少しあるコンピュータで、`SmallRng` と [evenbench](https://github.com/fernandodilland/evenbench) を使って計測しました：`cargo bench`。
+
+最後の行はコンピュータによって変わります。[プレプリント](https://doi.org/10.5281/zenodo.25803552)のために別のコンピュータで測ったときは、36 ms と 35 ms でほぼ同じでした。そこで最も速かったのは浮動小数点数を使う [Hidden Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html) で、`picks` が必要としたサイクル数はその 1.8 倍から 2.6 倍でした。
 
 ## テスト方法
 

@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 Des tirages aléatoires sans répétition, déjà dans l'ordre et sans les stocker.
 
@@ -56,6 +57,15 @@ fonctionne sans `std` et sans allocateur.
 - Le temps dépend du nombre d'éléments tirés, pas du nombre d'éléments existants.
 - En demander plus qu'il n'y en a est une erreur, pas une panique.
 
+## Article
+
+La démonstration que tous les ensembles de positions ont exactement la même probabilité, le
+coût de la méthode et l'effet de l'arrondi des nombres à virgule flottante sur les méthodes
+qui sautent des positions se trouvent dans une prépublication de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) : ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552), 2026 (en anglais).
+
+Pour citer l'article ou ce crate, utilisez [CITATION.cff](../CITATION.cff).
+
 ## Avant de l'utiliser
 
 - **Vous devez savoir combien il y en a.** Sinon, utilisez un réservoir, comme le `sample` de
@@ -81,6 +91,12 @@ fonctionne sans `std` et sans allocateur.
 Pour quelques tirages, trier est plus rapide ; ce que `picks` économise, c'est la mémoire.
 Mesuré sur un ordinateur ayant une autre charge légère, avec `SmallRng` et [evenbench](https://github.com/fernandodilland/evenbench) :
 `cargo bench`.
+
+La dernière ligne dépend de l'ordinateur. Sur un autre, pour la
+[prépublication](https://doi.org/10.5281/zenodo.25803552), c'était une égalité : 36 ms
+et 35 ms. La méthode la plus rapide y était [Hidden
+Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html), qui utilise des nombres
+à virgule flottante : `picks` a demandé de 1,8 à 2,6 fois ses cycles.
 
 ## Comment il est testé
 

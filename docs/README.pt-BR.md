@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 Escolhas aleatórias sem repetição, já em ordem e sem guardá-las.
 
@@ -54,6 +55,15 @@ use a mesma versão dos dois crates. Funciona sem `std` e sem alocador.
 - O tempo depende de quantos você escolhe, não de quantos existem.
 - Pedir mais do que existe é um erro, não um pânico.
 
+## Artigo
+
+A demonstração de que todos os conjuntos de posições têm exatamente a mesma probabilidade, o
+custo do método e o que o arredondamento do ponto flutuante causa nos métodos que saltam
+posições estão em um preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552), 2026 (em inglês).
+
+Para citar o artigo ou este crate, use [CITATION.cff](../CITATION.cff).
+
 ## Antes de usar
 
 - **Você precisa saber quantos existem.** Se não souber, use um reservatório, como o
@@ -77,6 +87,12 @@ use a mesma versão dos dois crates. Funciona sem `std` e sem alocador.
 
 Para poucas escolhas, ordenar é mais rápido; o que o `picks` economiza é memória. Medido em um
 computador com alguma outra carga, com `SmallRng` e [evenbench](https://github.com/fernandodilland/evenbench): `cargo bench`.
+
+A última linha depende do computador. Em outro, para o
+[preprint](https://doi.org/10.5281/zenodo.25803552), foi um empate: 36 ms e 35 ms. Nele,
+o método mais rápido foi o [Hidden
+Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html), que trabalha com números
+de ponto flutuante: o `picks` precisou de 1,8 a 2,6 vezes os ciclos dele.
 
 ## Como é testado
 

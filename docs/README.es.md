@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/picks?style=social&logo=rust)](https://crates.io/crates/picks)
 [![docs.rs](https://img.shields.io/docsrs/picks?style=social&logo=docsdotrs)](https://docs.rs/picks)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/picks/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/picks/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25803552-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25803552)
 
 Elige al azar sin repetir, ya en orden y sin guardar nada.
 
@@ -54,6 +55,15 @@ misma versión de las dos bibliotecas. Funciona sin `std` y sin memoria dinámic
 - El tiempo depende de cuántas eliges, no de cuántas hay.
 - Pedir más de las que hay es un error, no un pánico.
 
+## Artículo
+
+La demostración de que todos los conjuntos de posiciones son exactamente igual de probables,
+el costo del método y lo que el redondeo del punto flotante les hace a los métodos que
+saltan posiciones están en un preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Exact Random Sampling in Sorted Order and the Resolution of Floating-Point Skips"](https://doi.org/10.5281/zenodo.25803552), 2026 (en inglés).
+
+Para citar el artículo o esta librería, usa [CITATION.cff](../CITATION.cff).
+
 ## Antes de usarla
 
 - **Tienes que saber cuántos hay.** Si no lo sabes, usa un método de reserva, como `sample`
@@ -78,6 +88,12 @@ misma versión de las dos bibliotecas. Funciona sin `std` y sin memoria dinámic
 Para pocas, ordenar es más rápido; lo que `picks` ahorra es la memoria. Medido en una
 computadora con otra carga, con `SmallRng` y
 [evenbench](https://github.com/fernandodilland/evenbench): `cargo bench`.
+
+La última fila depende de la computadora. En otra, para el
+[preprint](https://doi.org/10.5281/zenodo.25803552), fue un empate: 36 ms y 35 ms. Ahí
+el método más rápido fue [Hidden
+Shuffle](https://proceedings.mlr.press/v130/shekelyan21a.html), que trabaja con números
+de punto flotante: `picks` necesitó entre 1.8 y 2.6 veces sus ciclos.
 
 ## Cómo se prueba
 
